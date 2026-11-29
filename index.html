@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой сайт</title>
+  
+  <style>
+    /* Настройки всей страницы */
+    body {
+      background-color: #1a1a1a;
+      color: #2196F3;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    
+    h1 {
+      color: #4CAF50;
+    }
+
+    /* Настройки нашей карточки */
+    .profile-card {
+      background-color: #2a2a2a;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      margin: 40px auto;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Убираем точки у списка и центрируем */
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    /* Настройки кнопки */
+    .btn {
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Открываем коробку карточки -->
+  <div class="profile-card">
+    
+    <!-- Картинка. Обрати внимание на стили внутри тега: width и height одинаковые (150), а object-fit: cover не дает фото сплющиться -->
+    <img src="avatar.jpg" alt="Мой мотоцикл" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+    
+    <h1>Привет! Я учусь с телефона</h1>
+    <p>Меня зовут Никита. Я начал делать сайты сегодня.</p>
+    
+    <h2>Мои цели</h2>
+    <ul>
+      <li>Выучить HTML</li>
+      <li>Сделать портфолио</li>
+    </ul>
+    
+    <!-- Кнопка -->
+    <a href="#" class="btn">Написать мне</a>
+    
+  </div>
+  <!-- Закрываем коробку карточки -->
+
+</body>
+</html>
