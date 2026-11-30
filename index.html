@@ -5,37 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Мой сайт</title>
   
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
-    /* Настройки всей страницы */
     body {
-      background-color: #1a1a1a;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      min-height: 100vh;
+      margin: 0;
       color: #2196F3;
-      font-family: sans-serif;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      letter-spacing: 0.5px;
       padding: 20px;
     }
     
-    h1 {
-      color: #4CAF50;
-    }
+    h1 { color: #4CAF50; }
 
-    /* Настройки нашей карточки */
+    /* Настройки самой карточки */
     .profile-card {
       background-color: #2a2a2a;
       padding: 30px;
       border-radius: 20px;
-      max-width: 400px;
-      margin: 40px auto;
+      width: 300px; /* Фиксированная ширина */
       text-align: center;
       box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      box-sizing: border-box; /* Чтобы отступы не ломали ширину */
     }
 
-    /* Убираем точки у списка и центрируем */
-    ul {
-      list-style-type: none;
-      padding: 0;
-    }
+    ul { list-style-type: none; padding: 0; }
 
-    /* Настройки кнопки */
     .btn {
       display: inline-block;
       background-color: #4CAF50;
@@ -52,30 +50,74 @@
       background-color: #45a049;
       transform: scale(1.05);
     }
+
+    /* Контейнер, который выстраивает карточки */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      width: 100%;
+    }
+
+    /* Адаптивность для телефонов */
+    max-width: 768px {
+      .cards-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
   </style>
 </head>
 <body>
+<body>
   
-  <!-- Открываем коробку карточки -->
-  <div class="profile-card">
+  <div class="cards-container">
     
-    <!-- Картинка. Обрати внимание на стили внутри тега: width и height одинаковые (150), а object-fit: cover не дает фото сплющиться -->
-    <img src="https://i.postimg.cc/y6DFk8fw/Screenshot-2026-11-14-22-35-26-473-com-zhiliaoapp-musically-edit.jpg" alt="Мой мотоцикл" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
-    
-    <h1>Привет! Я учусь с телефона</h1>
-    <p>Меня зовут Никита. Я начал делать сайты сегодня.</p>
-    
-    <h2>Мои цели</h2>
-    <ul>
-      <li>Выучить HTML</li>
-      <li>Сделать портфолио</li>
-    </ul>
-    
-    <!-- Кнопка -->
-    <a href="#" class="btn">Написать мне</a>
-    
-  </div>
-  <!-- Закрываем коробку карточки -->
+    <!-- ПЕРВАЯ КАРТОЧКА -->
+    <div class="profile-card">
+      <img src="photo.jpg" alt="Фото" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+      
+      <!-- Вот наш заголовок с ID -->
+      <h1 id="main-title">Привет! Я учусь с телефона</h1>
+      
+      <p>Меня зовут Илья. Я начал делать сайты сегодня.</p>
+      <h2>Мои цели</h2>
+      <ul>
+        <li>Выучить HTML</li>
+        <li>Сделать портфолио</li>
+      </ul>
+      
+      <a href="#" class="btn" onclick="showMessage()">Написать мне</a>
+      <button class="btn" onclick="changeText()">Сменить заголовок</button>
+    </div>
 
+    <!-- ВТОРАЯ КАРТОЧКА -->
+    <div class="profile-card">
+      <h1>Мои навыки</h1>
+      <p>Я уже умею делать красивые карточки на HTML и CSS.</p>
+      <h2>Что дальше?</h2>
+      <ul>
+        <li>Изучить JavaScript</li>
+        <li>Сделать красивый фон</li>
+      </ul>
+      <a href="#" class="btn">Смотреть проекты</a>
+    </div>
+
+  </div>
+
+  <!-- НАШ СКРИПТ -->
+  <script>
+    function showMessage() {
+      alert("Привет, Никита! Скоро здесь появится мой Telegram.");
+    }
+
+    function changeText() {
+      document.getElementById("main-title").innerText = "Я Никита, и я выучил JavaScript!";
+    }
+  </script>
+
+</body>
 </body>
 </html>
