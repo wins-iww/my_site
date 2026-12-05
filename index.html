@@ -6,7 +6,8 @@
   <title>Мой сайт</title>
   
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-
+<!-- Подключаем иконки FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     body {
       background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
@@ -21,29 +22,72 @@
     
     h1 { color: #4CAF50; }
 
-    /* Настройки самой карточки */
+    /* Карточки */
     .profile-card {
       background-color: #2a2a2a;
       padding: 30px;
       border-radius: 20px;
-      width: 300px; /* Фиксированная ширина */
+      width: 300px;
       text-align: center;
       box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-      box-sizing: border-box; /* Чтобы отступы не ломали ширину */
+      transition: transform 0.3s, box-shadow 0.3s; /* Для эффекта при наведении */
+      box-sizing: border-box;
     }
 
-    ul { list-style-type: none; padding: 0; }
+    /* Эффект при наведении на карточку */
+    .profile-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+    }
 
+    ul { 
+      list-style-type: none; 
+      padding: 0;  }
+      /* Стили для каждой строки списка */
+li {
+  display: flex;
+  justify-content: space-between; /* Текст слева, крестик справа */
+  align-items: center;
+  background-color: #333; /* Темный фон для строки */
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+/* Стили для кнопки удаления (крестика) */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ff5252;
+  font-size: 16px; /* Размер иконки корзины */
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: 0.3s;
+  border-radius: 5px;
+}
+
+.delete-btn:hover {
+  color: #ff1744;
+  background-color: rgba(255, 82, 82, 0.1); /* Легкий красный фон при наведении */
+  transform: scale(1.1);
+}
+
+    /* Кнопки */
     .btn {
       display: inline-block;
       background-color: #4CAF50;
       color: white;
-      padding: 12px 24px;
+      padding: 10px 20px;
       text-decoration: none;
       border-radius: 8px;
       font-weight: bold;
       margin-top: 15px;
       transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Montserrat', sans-serif;
     }
 
     .btn:hover {
@@ -51,7 +95,7 @@
       transform: scale(1.05);
     }
 
-    /* Контейнер, который выстраивает карточки */
+    /* Контейнер для карточек */
     .cards-container {
       display: flex;
       flex-wrap: wrap;
@@ -59,41 +103,69 @@
       align-items: flex-start;
       gap: 30px;
       width: 100%;
+      padding-top: 20px;
     }
 
     /* Адаптивность для телефонов */
-    max-width: 768px {
+    @media (max-width: 768px) {
       .cards-container {
         flex-direction: column;
         align-items: center;
       }
     }
+    /* Стиль для выполненной цели */
+li.completed span {
+  text-decoration: line-through;
+  color: #888;
+  opacity: 0.7;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.2); /* Легкое свечение */
+}
+
+/* Добавляем огонек перед выполненной целью */
+li.completed span::before {
+  content: "🔥 ";
+  text-decoration: none;
+  display: inline-block;
+}
+
+
+/* Делаем текст кликабельным (чтобы было понятно, что на него можно нажать) */
+li span {
+  cursor: pointer;
+  flex: 1; /* Текст занимает всё свободное место */
+  text-align: left;
+}
   </style>
 </head>
-<body>
 <body>
   
   <div class="cards-container">
     
-    <!-- ПЕРВАЯ КАРТОЧКА -->
+    <!-- ПЕРВАЯ КАРТОЧКА (Твоя) -->
     <div class="profile-card">
-      <img src="https://yandex.ru/images/search?search_client=unknown&text=картинки&pos=0&rpt=simage&img_url=https%3A%2F%2Fi.pinimg.com%2Foriginals%2Fcd%2F7b%2Fcf%2Fcd7bcf17aea4f3ca81e5aac911672dd0.jpg&from=tabbar&lr=101328" alt="Фото" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+      <img src="photo.jpg" alt="Фото" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
       
-      <!-- Вот наш заголовок с ID -->
       <h1 id="main-title">Привет! Я учусь с телефона</h1>
-      
       <p>Меня зовут Илья. Я начал делать сайты сегодня.</p>
+      
       <h2>Мои цели</h2>
-      <ul>
+      <ul id="goals-list">
         <li>Выучить HTML</li>
         <li>Сделать портфолио</li>
       </ul>
-      
+
+      <!-- Форма для добавления новых целей -->
+      <div style="margin-top: 15px; display: flex; gap: 5px; justify-content: center;">
+        <input type="text" id="new-goal-input" placeholder="Новая цель..." style="padding: 8px; border-radius: 5px; border: none; width: 60%; outline: none;">
+        <button class="btn" onclick="addGoal()" style="margin-top: 0; padding: 8px 12px;">Добавить</button>
+      </div>
+
+      <!-- Старые кнопки -->
       <a href="#" class="btn" onclick="showMessage()">Написать мне</a>
       <button class="btn" onclick="changeText()">Сменить заголовок</button>
     </div>
 
-    <!-- ВТОРАЯ КАРТОЧКА -->
+    <!-- ВТОРАЯ КАРТОЧКА (Навыки) -->
     <div class="profile-card">
       <h1>Мои навыки</h1>
       <p>Я уже умею делать красивые карточки на HTML и CSS.</p>
@@ -107,17 +179,105 @@
 
   </div>
 
-  <!-- НАШ СКРИПТ -->
+  <!-- СКРИПТ -->
   <script>
-    function showMessage() {
-      alert("Привет, Никита! Скоро здесь появится мой Telegram.");
+  // 1. Показ сообщения
+  function showMessage() {
+    alert("Привет, Илья! Скоро здесь появится мой Telegram.");
+  }
+
+  // 2. Смена заголовка
+  function changeText() {
+    let newName = prompt("Введите новое имя для заголовка:");
+    if (newName != null && newName !== "") {
+      document.getElementById("main-title").innerText = "Привет, " + newName + "!";
+    }
+  }
+
+  // 3. ДОБАВЛЕНИЕ ЦЕЛИ
+  function addGoal() {
+    let input = document.getElementById("new-goal-input");
+    let goalText = input.value;
+
+    if (goalText.trim() === "") {
+      alert("Напиши хоть что-нибудь!");
+      return;
     }
 
-    function changeText() {
-      document.getElementById("main-title").innerText = "Я Никита, и я выучил JavaScript!";
+    createGoalElement(goalText, false);
+    input.value = ""; 
+    saveGoals(); 
+  }
+
+  // 4. УДАЛЕНИЕ ЦЕЛИ
+  function deleteGoal(buttonElement) {
+    let liToRemove = buttonElement.parentElement;
+    liToRemove.remove();
+    saveGoals();
+  }
+
+  // 5. ПЕРЕКЛЮЧЕНИЕ СТАТУСА (ВОТ ОНА, НАША ПРОПАВШАЯ ФУНКЦИЯ)
+  function toggleGoal(spanElement) {
+    let li = spanElement.parentElement;
+    li.classList.toggle("completed");
+    saveGoals();
+  }
+
+  // --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
+
+  // Создание элемента (с иконкой корзины)
+  function createGoalElement(text, isCompleted) {
+    let newLi = document.createElement("li");
+    if (isCompleted) {
+      newLi.classList.add("completed");
     }
+
+    newLi.innerHTML = `
+      <span onclick="toggleGoal(this)">${text}</span>
+      <button class="delete-btn" onclick="deleteGoal(this)">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    `;
+    document.getElementById("goals-list").appendChild(newLi);
+  }
+
+  // Сохранение
+  function saveGoals() {
+    let allLis = document.querySelectorAll("#goals-list li");
+    let goalsArray = [];
+
+    allLis.forEach(function(li) {
+      let span = li.querySelector("span");
+      if (span) {
+        let text = span.innerText;
+        let isCompleted = li.classList.contains("completed");
+        goalsArray.push({ text: text, completed: isCompleted });
+      }
+    });
+    localStorage.setItem("mySavedGoals", JSON.stringify(goalsArray));
+  }
+
+  // Загрузка
+  function loadGoals() {
+    let savedData = localStorage.getItem("mySavedGoals");
+    if (savedData) {
+      let goalsArray = JSON.parse(savedData);
+      document.getElementById("goals-list").innerHTML = "";
+      
+      goalsArray.forEach(function(goalObj) {
+        if (typeof goalObj === 'string') {
+          createGoalElement(goalObj, false);
+        } else {
+          createGoalElement(goalObj.text, goalObj.completed);
+        }
+      });
+    }
+  }
+
+  // Запускаем загрузку при старте
+  loadGoals();
   </script>
-
-</body>
 </body>
 </html>
+
+
